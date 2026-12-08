@@ -33,3 +33,17 @@ void runTest() {
 TEST_F(LoggerTest, Serial_Formatting) {
     runTest();
 }
+
+TEST_F(LoggerTest, Invalid_Runtime_Format) {
+    PRESSIOLOG_SET_LEVEL(pressiolog::LogLevel::sparse);
+
+    try {
+        PRESSIOLOG_SPARSE("Invalid format: {", 42);
+        FAIL() << "Expected a formatting error";
+    } catch (const fmt::format_error&) {
+        FAIL() << "Expected the logger to translate fmt::format_error";
+    } catch (const std::runtime_error& error) {
+        EXPECT_NE(std::string(error.what()).find("fmt could not format given string:"),
+                  std::string::npos);
+    }
+}

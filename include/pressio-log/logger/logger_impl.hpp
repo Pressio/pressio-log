@@ -133,7 +133,7 @@ inline void Logger::log(LogLevel level, const std::string& fmt_str, Args&&... ar
     try {
         std::string message = fmt::format(fmt::runtime(fmt_str), utils::prep_for_fmt(std::forward<Args>(args))...);
         log(level, message);
-    } catch(const fmt::v11::format_error&) {
+    } catch(const fmt::format_error&) {
         std::ostringstream oss;
         oss << "fmt could not format given string: " << fmt_str << " with args:\n";
         ((oss << "  " << std::to_string(args) << "\n"), ...);
